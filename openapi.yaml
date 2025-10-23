@@ -1,0 +1,100 @@
+openapi: 3.0.0
+info:
+  title: Drug API
+  version: 1.0.0
+  description: API for managing drug information
+
+paths:
+  /api/drugs/{id}:
+    get:
+      summary: Get drug by ID
+      operationId: getDrugById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Drug"
+        "404":
+          description: Drug not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    Drug:
+      type: object
+      required:
+        - id
+        - name
+        - score
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the drug
+          example: "aspirin-500"
+        name:
+          type: string
+          description: Drug name
+          example: "Aspirin"
+        score:
+          type: number
+          format: float
+          description: Effectiveness score (0-10)
+          minimum: 0
+          maximum: 10
+          example: 8.5
+        description:
+          type: string
+          description: Drug description
+          example: "A therapeutic medication used for treating various conditions."
+        dosage:
+          type: string
+          description: Recommended dosage
+          example: "500mg"
+        sideEffects:
+          type: array
+          items:
+            type: string
+          description: List of potential side effects
+          example: ["Nausea", "Headache", "Dizziness"]
+        contraindications:
+          type: array
+          items:
+            type: string
+          description: Medical conditions where drug should not be used
+          example: ["Pregnancy", "Liver disease"]
+        manufacturer:
+          type: string
+          description: Manufacturing company
+          example: "Pharma Corp"
+        approvedDate:
+          type: string
+          format: date
+          description: FDA approval date
+          example: "2023-05-15"
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Error message
+          example: "Failed to fetch drug data"
